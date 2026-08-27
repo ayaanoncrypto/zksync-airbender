@@ -17,6 +17,10 @@ pub use mixing_function::{
 mod test;
 
 pub const BLAKE2S_ROUNDS: usize = 10;
+/// Reduced number of rounds for Blake2s, used in delegation circuits for performance.
+/// Standard Blake2s uses 10 rounds (RFC 7693). Using 7 rounds is a deliberate
+/// non-standard decision to optimize circuit performance while maintaining
+/// sufficient security margin for transcript purposes.
 pub const BLAKE2S_REDUCED_ROUNDS: usize = 7;
 
 pub const BLAKE2S_BLOCK_SIZE_U32_WORDS: usize = 16;

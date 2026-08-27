@@ -127,22 +127,16 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
     {
         for (i, input) in a_words.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("`a` U256 element word {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
         for (i, input) in b_words.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("`b` U256 element word {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
         let register = Register::<F>(control_mask.map(|el| Num::Var(el)));
-        if let Some(value) = register.get_value_unsigned(&*cs) {
-            println!("Control bitmask = 0b{:b}", value);
-        }
+        if let Some(value) = register.get_value_unsigned(&*cs) {}
     }
 
     // we can immediately boolean decompose control register into bitmask and ignore high
@@ -152,9 +146,7 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
 
     {
         for (i, el) in control_bitmask.iter().enumerate() {
-            if let Some(value) = el.get_value(&*cs) {
-                println!("Control bitmask element {} = {}", i, value);
-            }
+            if let Some(value) = el.get_value(&*cs) {}
         }
     }
 
@@ -182,39 +174,25 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
 
     {
         if let Some(value) = perform_add.get_value(&*cs) {
-            if value {
-                println!("Perform ADD");
-            }
+            if value {}
         }
         if let Some(value) = perform_sub.get_value(&*cs) {
-            if value {
-                println!("Perform SUB");
-            }
+            if value {}
         }
         if let Some(value) = perform_sub_negate.get_value(&*cs) {
-            if value {
-                println!("Perform SUB_NEGATE");
-            }
+            if value {}
         }
         if let Some(value) = perform_mul_low.get_value(&*cs) {
-            if value {
-                println!("Perform MUL_LOW");
-            }
+            if value {}
         }
         if let Some(value) = perform_mul_high.get_value(&*cs) {
-            if value {
-                println!("Perform MUL_HIGH");
-            }
+            if value {}
         }
         if let Some(value) = perform_eq.get_value(&*cs) {
-            if value {
-                println!("Perform EQ");
-            }
+            if value {}
         }
         if let Some(value) = perform_memcopy.get_value(&*cs) {
-            if value {
-                println!("Perform MEMCOPY");
-            }
+            if value {}
         }
     }
 
@@ -399,14 +377,10 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
     {
         for (i, input) in additive_ops_result.as_chunks::<2>().0.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Prepared result U256 element word {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
-        if let Some(value) = result_of_boolean.get_value(&*cs) {
-            println!("Of = {}", value);
-        }
+        if let Some(value) = result_of_boolean.get_value(&*cs) {}
     }
 
     // We do not need to make any explicit selections and instead can keep A/B/C as quadratic constraints
@@ -496,13 +470,13 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
     // {
     //     for (i, el) in a_bytes.iter().enumerate() {
     //         if let Some(value) = cs.get_value(*el) {
-    //             println!("`a` element byte {} = 0x{:02x}", i, value.as_u64_reduced() as u8);
+    //
     //         }
     //     }
 
     //     for (i, el) in b_bytes.iter().enumerate() {
     //         if let Some(value) = cs.get_value(*el) {
-    //             println!("`b` element byte {} = 0x{:02x}", i, value.as_u64_reduced() as u8);
+    //
     //         }
     //     }
     // }
@@ -586,11 +560,11 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
 
             // {
             //     if let Some(value) = cs.get_value(product_intermediate) {
-            //         println!("Intermediate product {} value = 0x{:016x}", i, value.as_u64_reduced());
+            //
             //     }
 
             //     if let Some(value) = cs.get_value(*product_word) {
-            //         println!("Result product word {} value = 0x{:016x}", i, value.as_u64_reduced());
+            //
             //     }
             // }
 
@@ -605,16 +579,12 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
     {
         for (i, input) in product_low.as_chunks::<2>().0.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Product low U256 element word {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
         for (i, input) in product_high.as_chunks::<2>().0.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Product high U256 element word {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
     }
 
@@ -794,15 +764,11 @@ pub fn define_u256_ops_extended_control_delegation_circuit<F: PrimeField, CS: Ci
     {
         for (i, input) in output_placeholder_state.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Output element {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
         let x12_output = Register::<F>(x12_write_vars.map(|el| Num::Var(el)));
-        if let Some(value) = x12_output.get_value_unsigned(&*cs) {
-            println!("x12 output = 0x{:08x}", value);
-        }
+        if let Some(value) = x12_output.get_value_unsigned(&*cs) {}
     }
 
     (output_placeholder_state, x12_write_vars)

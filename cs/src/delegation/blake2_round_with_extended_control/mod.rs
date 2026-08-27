@@ -156,34 +156,24 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
     {
         for (i, input) in input_state.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Input state element {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
         for (i, input) in input_extended_state.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Input extended state element {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
         for (i, input) in input_words.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Input message element {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
 
         let register = Register::<F>(round_bitmask.map(|el| Num::Var(el)));
-        if let Some(value) = register.get_value_unsigned(&*cs) {
-            println!("Round bitmask = 0b{:b}", value);
-        }
+        if let Some(value) = register.get_value_unsigned(&*cs) {}
 
         let register = Register::<F>(control_mask.map(|el| Num::Var(el)));
-        if let Some(value) = register.get_value_unsigned(&*cs) {
-            println!("Control bitmask = 0b{:b}", value);
-        }
+        if let Some(value) = register.get_value_unsigned(&*cs) {}
     }
 
     // we can immediately boolean decompose round bitmask's low, and ignore high, and same for control
@@ -195,33 +185,25 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
 
     {
         for (i, el) in round_bitmask.iter().enumerate() {
-            if let Some(value) = el.get_value(&*cs) {
-                println!("Round bitmask element {} = {}", i, value);
-            }
+            if let Some(value) = el.get_value(&*cs) {}
         }
 
         // for (i, el) in control_bitmask.iter().enumerate() {
         //     if let Some(value) = el.get_value(&*cs) {
-        //         println!("Control bitmask element {} = {}", i, value);
+        //
         //     }
         // }
 
         if let Some(value) = control_bitmask[LAST_ROUND_BIT_IDX].get_value(&*cs) {
-            if value {
-                println!("Control bitmask contains `last round`");
-            }
+            if value {}
         }
 
         if let Some(value) = control_bitmask[INPUT_IS_RIGHT_NODE_BIT_IDX].get_value(&*cs) {
-            if value {
-                println!("Control bitmask contains `input is right node`");
-            }
+            if value {}
         }
 
         if let Some(value) = control_bitmask[COMPRESSION_MODE_BIT_IDX].get_value(&*cs) {
-            if value {
-                println!("Control bitmask contains `compression mode`");
-            }
+            if value {}
         }
     }
 
@@ -313,12 +295,7 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
     {
         for (i, input) in input_extended_state.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!(
-                    "Extended state element after masking {} = 0x{:08x}",
-                    i, value
-                );
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
     }
 
@@ -331,19 +308,9 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
     let compression_mode_existing_is_left =
         Boolean::and(&compression_mode, &input_is_right_node.toggle(), cs);
 
-    if let Some(value) = compression_mode_existing_is_left.get_value(&*cs) {
-        println!(
-            "Existing state elements will use used for compression mode as left node = {}",
-            value
-        );
-    }
+    if let Some(value) = compression_mode_existing_is_left.get_value(&*cs) {}
 
-    if let Some(value) = compression_mode_existing_is_right.get_value(&*cs) {
-        println!(
-            "Existing state elements will use used for compression mode as right node = {}",
-            value
-        );
-    }
+    if let Some(value) = compression_mode_existing_is_right.get_value(&*cs) {}
 
     let input_state = input_state;
     // path element is always first 8 elements
@@ -393,12 +360,7 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
     {
         for (i, input) in input_words.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!(
-                    "Input message element after masking {} = 0x{:08x}",
-                    i, value
-                );
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
     }
 
@@ -434,9 +396,7 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
     {
         for (i, input) in selected_permutation.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Permuted input message element {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
     }
 
@@ -616,9 +576,7 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
     {
         for (i, input) in output_placeholder_extended_state.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Output extended state element {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
     }
 
@@ -814,9 +772,7 @@ pub fn define_blake2_with_extended_control_delegation_circuit<F: PrimeField, CS:
     {
         for (i, input) in output_placeholder_state.iter().enumerate() {
             let register = Register::<F>(input.map(|el| Num::Var(el)));
-            if let Some(value) = register.get_value_unsigned(&*cs) {
-                println!("Output state element {} = 0x{:08x}", i, value);
-            }
+            if let Some(value) = register.get_value_unsigned(&*cs) {}
         }
     }
 

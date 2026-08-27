@@ -179,3 +179,98 @@ pub(crate) fn bincode_serialize_to_file<T: serde::Serialize>(el: &T, filename: &
     let mut dst = std::fs::File::create(filename).unwrap();
     bincode::serialize_into(&mut dst, el).unwrap();
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_u32_split_sub_properties() {
+        let mut rng = rand::thread_rng();
+        use rand::Rng;
+
+        for _ in 0..10000 {
+            let a: u32 = rng.gen();
+            let b: u32 = rng.gen();
+            let (((low, high), intermediate_borrow), final_borrow) = u32_split_sub(a, b);
+
+            // Check that the reconstruction matches the expected subtraction
+            let (expected_res, expected_borrow) = a.overflowing_sub(b);
+            let res = (low as u32) | ((high as u32) << 16);
+
+            assert_eq!(res, expected_res, "Result mismatch for a={}, b={}", a, b);
+            assert_eq!(
+                final_borrow, expected_borrow,
+                "Final borrow mismatch for a={}, b={}",
+                a, b
+            );
+
+            // Check intermediate borrow logic
+            let (a_low, _) = split_u32_into_pair_u16(a);
+            let (b_low, _) = split_u32_into_pair_u16(b);
+            assert_eq!(
+                intermediate_borrow,
+                a_low < b_low,
+                "Intermediate borrow mismatch for a={}, b={}",
+                a,
+                b
+            );
+        }
+
+        // Edge cases
+        let cases = [
+            (0, 0),
+            (0, 1),
+            (1, 0),
+            (u32::MAX, 0),
+            (0, u32::MAX),
+            (u32::MAX, u32::MAX),
+            (0x0000ffff, 0x00010000), // borrow from high
+            (0x00010000, 0x0000ffff), // no borrow from high
+        ];
+
+        for (a, b) in cases {
+            let (((low, high), intermediate_borrow), final_borrow) = u32_split_sub(a, b);
+            let (expected_res, expected_borrow) = a.overflowing_sub(b);
+            let res = (low as u32) | ((high as u32) << 16);
+            assert_eq!(res, expected_res);
+            assert_eq!(final_borrow, expected_borrow);
+        }
+    }
+
+    #[test]
+    fn test_timestamp_sub_properties() {
+        let mut rng = rand::thread_rng();
+        use rand::Rng;
+        let mask = (1 << TIMESTAMP_COLUMNS_NUM_BITS) - 1;
+
+        for _ in 0..10000 {
+            let a_low: u32 = rng.gen_range(0..=mask);
+            let a_high: u32 = rng.gen_range(0..=mask);
+            let b_low: u32 = rng.gen_range(0..=mask);
+            let b_high: u32 = rng.gen_range(0..=mask);
+
+            let (((low, high), intermediate_borrow), final_borrow) =
+                timestamp_sub((a_low, a_high), (b_low, b_high));
+
+            // Check intermediate borrow
+            assert_eq!(intermediate_borrow, a_low < b_low);
+
+            // Check low part
+            let expected_low = a_low.wrapping_sub(b_low) & mask;
+            assert_eq!(low, expected_low);
+
+            // Check high part and final borrow
+            let a_val = (a_low as u64) | ((a_high as u64) << TIMESTAMP_COLUMNS_NUM_BITS);
+            let b_val = (b_low as u64) | ((b_high as u64) << TIMESTAMP_COLUMNS_NUM_BITS);
+            let (expected_res, expected_borrow) = a_val.overflowing_sub(b_val);
+
+            let res = (low as u64) | ((high as u64) << TIMESTAMP_COLUMNS_NUM_BITS);
+            assert_eq!(
+                res & ((1 << (2 * TIMESTAMP_COLUMNS_NUM_BITS)) - 1),
+                expected_res & ((1 << (2 * TIMESTAMP_COLUMNS_NUM_BITS)) - 1)
+            );
+            assert_eq!(final_borrow, expected_borrow);
+        }
+    }
+}

@@ -3,7 +3,9 @@
 
 use blake2s_u32::*;
 
-// const USE_REDUCED_BLAKE2_ROUNDS: bool = false;
+/// Whether to use reduced number of rounds for Blake2s in the transcript.
+/// This is set to true for verifier efficiency. Reduced rounds (7 instead of 10)
+/// are used to optimize performance in delegation circuits.
 const USE_REDUCED_BLAKE2_ROUNDS: bool = true;
 
 pub use blake2s_u32;
